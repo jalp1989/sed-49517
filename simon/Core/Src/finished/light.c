@@ -1,0 +1,120 @@
+#include "main.h"
+#include "light.h"
+
+/* Handle del ADC1 creado por CubeMX en main.c */
+extern ADC_HandleTypeDef hadc1;
+
+/* ------------------------------------------------------------------ */
+/* Configuración (cambiar aquí si el hardware es distinto)             */
+/* ------------------------------------------------------------------ */
+
+/*
+ * Montaje de la LDR en el divisor de tensión:
+ * 1 = LDR entre 3,3 V y PC1, resistencia fija a GND
+ *     -> más luz = menos resistencia = MÁS tensión = ADC más alto.
+ * 0 = LDR entre PC1 y GND, resistencia fija a 3,3 V
+ *     -> más luz = MENOS tensión = ADC más bajo.
+ */
+#define LIGHT_LDR_TO_VCC      1
+
+#define LIGHT_ADC_CHANNEL     ADC_CHANNEL_11
+#define LIGHT_ADC_MAX         4095U   /* ADC de 12 bits            */
+
+/* Rango de brillo de salida (%). Mínimo > 0 para que los LED
+   se sigan viendo aunque esté oscuro. */
+#define LIGHT_MIN_BRIGHTNESS  10U
+#define LIGHT_MAX_BRIGHTNESS  100U
+
+/* Cada cuánto se lee la LDR (ms) */
+#define LIGHT_PERIOD_MS       100U
+
+/* ------------------------------------------------------------------ */
+/* Variables internas                                                  */
+/* ------------------------------------------------------------------ */
+static uint16_t   rawValue      = 0;   /* última lectura del ADC       */
+static uint16_t   filteredLight = 0;   /* luz filtrada (0-4095)        */
+static Brightness brightness    = LIGHT_MAX_BRIGHTNESS;
+static uint32_t   lastReadTick  = 0;
+
+/* ------------------------------------------------------------------ */
+/* Funciones privadas                                                  */
+/* ------------------------------------------------------------------ */
+
+/* Selecciona el canal de la LDR, hace una conversión y la devuelve */
+static uint16_t readLdr(void)
+{
+    ADC_ChannelConfTypeDef config = {0};
+    uint16_t value = rawValue;   /* si falla, se mantiene la anterior */
+
+    config.Channel      = LIGHT_ADC_CHANNEL;
+    config.Rank         = 1;
+    config.SamplingTime = ADC_SAMPLETIME_84CYCLES;
+    HAL_ADC_ConfigChannel(&hadc1, &config);
+
+    HAL_ADC_Start(&hadc1);
+    if (HAL_ADC_PollForConversion(&hadc1, 10) == HAL_OK)
+    {
+        value = (uint16_t)HAL_ADC_GetValue(&hadc1);
+    }
+    HAL_ADC_Stop(&hadc1);
+
+    return value;
+}
+
+/* Pasa la lectura a "cantidad de luz" (0 = oscuro, 4095 = mucha luz) */
+static uint16_t rawToLight(uint16_t raw)
+{
+#if LIGHT_LDR_TO_VCC
+    return raw;
+#else
+    return (uint16_t)(LIGHT_ADC_MAX - raw);
+#endif
+}
+
+/* Convierte luz (0-4095) a brillo (MIN-MAX %) de forma lineal */
+static Brightness lightToBrightness(uint16_t light)
+{
+    uint32_t range = LIGHT_MAX_BRIGHTNESS - LIGHT_MIN_BRIGHTNESS;
+
+    return (Brightness)(LIGHT_MIN_BRIGHTNESS +
+                        ((uint32_t)light * range) / LIGHT_ADC_MAX);
+}
+
+/* ------------------------------------------------------------------ */
+/* Funciones públicas                                                  */
+/* ------------------------------------------------------------------ */
+
+void Light_Init(void)
+{
+    rawValue      = readLdr();
+    filteredLight = rawToLight(rawValue);
+    brightness    = lightToBrightness(filteredLight);
+    lastReadTick  = HAL_GetTick();
+}
+
+void Light_Update(void)
+{
+    if ((HAL_GetTick() - lastReadTick) < LIGHT_PERIOD_MS)
+    {
+        return;
+    }
+    lastReadTick = HAL_GetTick();
+
+    rawValue = readLdr();
+
+    /* Filtro de media móvil exponencial: 3/4 valor anterior +
+       1/4 valor nuevo. Evita que el brillo parpadee por ruido. */
+    filteredLight = (uint16_t)((3U * filteredLight + rawToLight(rawValue)) / 4U);
+
+    brightness = lightToBrightness(filteredLight);
+}
+
+Brightness Light_GetBrightness(void)
+{
+    return brightness;
+}
+
+uint16_t Light_GetRawValue(void)
+{
+    return rawValue;
+}
