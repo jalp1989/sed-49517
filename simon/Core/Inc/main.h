@@ -59,21 +59,41 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+//Potenciometro
 #define potenciometro_Pin GPIO_PIN_0
 #define potenciometro_GPIO_Port GPIOC
+
+//LDR
 #define LDR_Pin GPIO_PIN_1
 #define LDR_GPIO_Port GPIOC
+
+//Reserva
 #define reserva_Pin GPIO_PIN_0
 #define reserva_GPIO_Port GPIOA
+
+//Botones
 #define Boton_rojo_Pin GPIO_PIN_0
 #define Boton_rojo_GPIO_Port GPIOB
-#define Boton_rojo_EXTI_IRQn EXTI0_IRQn
+
 #define Boton_verde_Pin GPIO_PIN_1
 #define Boton_verde_GPIO_Port GPIOB
-#define Boton_verde_EXTI_IRQn EXTI1_IRQn
-#define boton_azul_Pin GPIO_PIN_2
-#define boton_azul_GPIO_Port GPIOB
-#define boton_azul_EXTI_IRQn EXTI2_IRQn
+
+#define Boton_azul_Pin GPIO_PIN_2
+#define Boton_azul_GPIO_Port GPIOB
+
+#define Boton_naranja_Pin GPIO_PIN_5
+#define Boton_naranja_GPIO_Port GPIOB
+
+#define Boton_start_Pin GPIO_PIN_6
+#define Boton_start_GPIO_Port GPIOB
+
+#define Boton_reset_Pin GPIO_PIN_7
+#define Boton_reset_GPIO_Port GPIOB
+
+#define DEBOUNCE_MS 50U
+#define DEBOUNCE_COUNTS 3U
+
+///Leds
 #define LED_VERDE_Pin GPIO_PIN_12
 #define LED_VERDE_GPIO_Port GPIOD
 #define LED_NARANJA_Pin GPIO_PIN_13
@@ -82,9 +102,6 @@ void Error_Handler(void);
 #define LED_ROJO_GPIO_Port GPIOD
 #define LED_AZUL_Pin GPIO_PIN_15
 #define LED_AZUL_GPIO_Port GPIOD
-#define Boton_naranja_Pin GPIO_PIN_5
-#define Boton_naranja_GPIO_Port GPIOB
-#define Boton_naranja_EXTI_IRQn EXTI9_5_IRQn
 
 /* USER CODE BEGIN Private defines */
 

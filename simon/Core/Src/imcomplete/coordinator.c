@@ -2,7 +2,6 @@
 
 #include "simon.h"
 #include "sequence.h"
-#include "button_register.h"
 #include "buttons.h"
 #include "difficulty.h"
 #include "light.h"
@@ -13,12 +12,6 @@
 /* Variables internas del coordinador */
 static SimonColor sequence[SEQUENCE_MAX_LENGTH];
 static bool sequence_obtained = false;
-
-
-static const SimonColor *playerSequence = NULL;
-
-
-
 
 /* Funciones privadas */
 static void processSurvey(void);
@@ -38,8 +31,7 @@ void Coordinator_Init(void)
 {
     Simon_Init();
     Sequence_Init();
-    ButtonRegister_Init();
-    Buttons_Init();
+    buttons_init();
     Difficulty_Init();
     Light_Init();
     LED_Init();
@@ -77,11 +69,14 @@ static void processSurvey(void)
     {
         case SIMON_STATE_IDLE:
             Sequence_StartNewGame();
-            ButtonRegister_Reset();
+            button_init();
             Simon_StartGame();
-            Simon_StateIncreaser(true);
-
             sequence_obtained = false;
+
+            if(debouncer(&buttonStart)){
+                Simon_StateIncreaser(true);
+            }
+
             break;
 
         case SIMON_STATE_SHOWING_SEQUENCE:
@@ -115,25 +110,34 @@ static void processSurvey(void)
 
 
         case SIMON_STATE_WAITING_INPUT:
-
-            if (!ButtonRegister_GetTakingData() &&
-                !ButtonRegister_GetDataTaken())
-            {
-                ButtonRegister_TakeData(Simon_GetLevel());
+            if (debouncer(&buttonRojo)) {
+                button_register_add(&button_register, SIMON_COLOR_ROJO);
+            }
+            if (debouncer(&buttonVerde)) {
+                button_register_add(&button_register, SIMON_COLOR_VERDE);
+            }
+            if (debouncer(&buttonAzul)) {
+                button_register_add(&button_register, SIMON_COLOR_AZUL);
+            }
+            if (debouncer(&buttonNaranja)) {
+                button_register_add(&button_register, SIMON_COLOR_NARANJA);
             }
 
-            if (!ButtonRegister_GetTakingData() &&
-                ButtonRegister_GetDataTaken())
-            {
-                playerSequence = ButtonRegister_GetData();
-
+            if(debouncer(&buttonReset)){
+                //Simon_reset();
+            }
+            
+            if(button_register.n_pulsaciones >= Sequence_GetLength()){
                 Simon_StateIncreaser(true);
             }
-
             break;
 
         case SIMON_STATE_ROUND_COMPLETED:
-            /* Pendiente de implementar */
+            if( resultadoComprarcion = compareSequences(sequence, button_register.registro, Simon_GetLevel()) <= 0){
+                Simon_StateIncreaser(true);
+            } else {
+                Simon_StateIncreaser(true);
+            }
             break;
 
         case SIMON_STATE_GAME_OVER:
