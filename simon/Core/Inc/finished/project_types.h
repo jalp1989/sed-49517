@@ -7,12 +7,20 @@
 /* Colores disponibles en el juego */
 typedef enum
 {
+    SIMON_COLOR_ROJO = 0,
+    SIMON_COLOR_VERDE = 1,
+    SIMON_COLOR_AZUL = 2,
+    SIMON_COLOR_NARANJA = 3,
+    
+} SimonColor_aux;
+
+typedef enum
+{
     SIMON_COLOR_RED = 0,
     SIMON_COLOR_GREEN =1,
     SIMON_COLOR_BLUE =2,
     SIMON_COLOR_YELLOW =3,
 } SimonColor;
-
 
 /* Estados posibles de la partida */
 typedef enum
