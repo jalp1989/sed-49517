@@ -24,19 +24,11 @@
 #include <stdlib.h>
 
 #include "coordinator.h"
-<<<<<<< HEAD
-// #include "game.h"
-// #include "sequence.h"
-// #include "leds.h"
-// #include "buttons.h"
-// #include "hardware.h"
-=======
 //#include "game.h"
 //#include "sequence.h"
 //#include "leds.h"
 //#include "buttons.h"
 //#include "hardware.h"
->>>>>>> dani/buttons
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -121,26 +113,6 @@ int main(void)
   MX_TIM4_Init();
   /* USER CODE BEGIN 2 */
   ///////////////////////SIMON///////////////////////////
-<<<<<<< HEAD
-
-
-  // Inicializar módulo de LEDs
-  // LEDs_Init();
-
-  // Inicializar módulo de pulsadores
-  // Buttons_Init();
-
-  // Inicializar ADC y buzzer
-  // Hardware_Init();
-
-  // Inicializar semilla del generador aleatorio
-  // srand(Hardware_Read_Potentiometer() ^ HAL_GetTick());
-
-  // Inicializar juego y generar primera secuencia
-  // Game_Init();
-    Coordinator_Init();
-
-=======
   
   //LEDs_Init();
 
@@ -157,7 +129,6 @@ int main(void)
   //Game_Init();
   Coordinator_Init();
 	
->>>>>>> dani/buttons
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -167,12 +138,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-<<<<<<< HEAD
-	  // Game_Update();
-     Coordinator_Update();
-=======
 	  Coordinator_Update();
->>>>>>> dani/buttons
   }
   /* USER CODE END 3 */
 }

@@ -2,12 +2,7 @@
 
 #include "simon.h"
 #include "sequence.h"
-<<<<<<< HEAD:simon/Core/Src/finished/coordinator.c
-#include "button_register.h"
-//#include "buttons.h"
-=======
 #include "buttons.h"
->>>>>>> dani/buttons:simon/Core/Src/imcomplete/coordinator.c
 #include "difficulty.h"
 #include "light.h"
 #include "led.h"
@@ -33,12 +28,7 @@ void Coordinator_Init(void)
 {
     Simon_Init();
     Sequence_Init();
-<<<<<<< HEAD:simon/Core/Src/finished/coordinator.c
-    ButtonRegister_Init();
-    //Buttons_Init(); //esta es inicializada por ButtonRegister
-=======
     buttons_init();
->>>>>>> dani/buttons:simon/Core/Src/imcomplete/coordinator.c
     Difficulty_Init();
     Light_Init();
     LED_Init();
@@ -130,42 +120,22 @@ static void processGame(void)
                 button_register_add(&button_register, SIMON_COLOR_NARANJA);
             }
 
-<<<<<<< HEAD:simon/Core/Src/finished/coordinator.c
-            if (!ButtonRegister_GetTakingData() &&
-                ButtonRegister_GetDataTaken())
-            {
-                playerSequence = ButtonRegister_GetData();
-               
-=======
             if(debouncer(&buttonReset)){
                 //Simon_reset();
             }
             
             if(button_register.n_pulsaciones >= Sequence_GetLength()){
->>>>>>> dani/buttons:simon/Core/Src/imcomplete/coordinator.c
                 Simon_StateIncreaser(true);
                 
             }
             break;
 
         case SIMON_STATE_ROUND_COMPLETED:
-<<<<<<< HEAD:simon/Core/Src/finished/coordinator.c
-            
-            comparisonResult = compareSequences(sequence,playerSequence,Simon_GetLevel());
-
-            if (comparisonResult == -1 || comparisonResult == 1)
-            {
-                Simon_SetComparisonResult(comparisonResult);
-                Simon_StateIncreaser(true);
-            }   
-
-=======
             if( resultadoComprarcion = compareSequences(sequence, button_register.registro, Simon_GetLevel()) <= 0){
                 Simon_StateIncreaser(true);
             } else {
                 Simon_StateIncreaser(true);
             }
->>>>>>> dani/buttons:simon/Core/Src/imcomplete/coordinator.c
             break;
 
         case SIMON_STATE_GAME_OVER:
