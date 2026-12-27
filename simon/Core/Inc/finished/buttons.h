@@ -21,12 +21,12 @@ typedef struct {
 
 /*variables del main*/
 
-extern buttonRojo;
-extern buttonVerde;
-extern buttonAzul;
-extern buttonNaranja;
-extern buttonStart;
-extern buttonReset;
+extern button buttonRojo;
+extern button buttonVerde;
+extern button buttonAzul;
+extern button buttonNaranja;
+extern button buttonStart;
+extern button buttonReset;
 
 extern ButtonRegister button_register;
 
