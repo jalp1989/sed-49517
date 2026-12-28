@@ -25,6 +25,9 @@ static bool secuenciaIniciada;
 static uint32_t tiempoObjetivoLedEncendido = 0U;
 static bool     LedActivoPorBoton   = false;
 
+static bool     error   = false;
+
+SimonState estado_actual;
 /**
  * @brief Inicializa el coordinador y los módulos.
  */
@@ -67,13 +70,13 @@ void Coordinator_Update(void)
  */
 static void processGame(void)
 {
-    SimonState currentState;
+
     SimonTiming timing;
     int8_t comparisonResult;
 
-    currentState = Simon_GetState();
+    estado_actual = Simon_GetState();
 
-    switch (currentState)
+    switch (estado_actual)
     {
         case SIMON_STATE_IDLE:
             if(!secuenciaIniciada)
@@ -86,7 +89,13 @@ static void processGame(void)
                 secuenciaIniciada =true;
             }
 
-            if(debouncer(&buttonStart) && secuenciaIniciada)
+            if(	   (debouncer(&buttonStart) ||
+            		debouncer(&buttonRojo)  ||
+					debouncer(&buttonVerde) ||
+					debouncer(&buttonAzul)  ||
+					debouncer(&buttonNaranja)
+            		)
+            		&& secuenciaIniciada)
             {
                 Simon_StateIncreaser(true);
                 secuenciaIniciada=false;
@@ -213,7 +222,8 @@ static void processGame(void)
             }
             else if (comparisonResult == -99) 
             {
-            //aqui va un breakpoint
+            	error=true;
+
             }
 
             break;

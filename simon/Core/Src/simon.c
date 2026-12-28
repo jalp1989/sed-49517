@@ -150,6 +150,7 @@ void Simon_StateIncreaser(bool changeState)
     //currentLevel = 1;
     //resultadoComparacion = 0;
         Simon_StateUpdater(true, SIMON_STATE_SHOWING_SEQUENCE);
+        currentState = SIMON_STATE_SHOWING_SEQUENCE;
     }
 
     /* Estado SHOWING_SEQUENCE */

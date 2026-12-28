@@ -48,14 +48,10 @@
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
-ADC_HandleTypeDef hadc1; //potenciometro compartido con ldr
-                          //light con ldr esta implementado y ordenado
-                          //potenciometro y velocidad de leds esta implementado a medias
-                          //de hecho lo implementeramos en la misma clase de led y borraremos difficulty
+ADC_HandleTypeDef hadc1;
 
-
-TIM_HandleTypeDef htim1; //sound
-TIM_HandleTypeDef htim4; //led
+TIM_HandleTypeDef htim1;
+TIM_HandleTypeDef htim4;
 
 /* USER CODE BEGIN PV */
 //process variables = variables globales
@@ -406,18 +402,14 @@ static void MX_GPIO_Init(void)
   /* GPIO Ports Clock Enable */
   __HAL_RCC_GPIOH_CLK_ENABLE();
   __HAL_RCC_GPIOC_CLK_ENABLE();
-  __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
   __HAL_RCC_GPIOD_CLK_ENABLE();
+  __HAL_RCC_GPIOA_CLK_ENABLE();
 
-  /*Configure GPIO pin : reserva_Pin */
-  GPIO_InitStruct.Pin = reserva_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(reserva_GPIO_Port, &GPIO_InitStruct);
-
-  /*Configure GPIO pins : Boton_rojo_Pin Boton_verde_Pin boton_azul_Pin Boton_naranja_Pin */
-  GPIO_InitStruct.Pin = Boton_rojo_Pin|Boton_verde_Pin|Boton_azul_Pin|Boton_naranja_Pin;
+  /*Configure GPIO pins : Boton_rojo_Pin Boton_verde_Pin Boton_azul_Pin Boton_naranja_Pin
+                           Boton_start_Pin Boton_reset_Pin */
+  GPIO_InitStruct.Pin = Boton_rojo_Pin|Boton_verde_Pin|Boton_azul_Pin|Boton_naranja_Pin
+                          |Boton_start_Pin|Boton_reset_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
