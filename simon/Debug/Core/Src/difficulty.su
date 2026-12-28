@@ -1,0 +1,10 @@
+../Core/Src/difficulty.c:43:17:readPot	32	static
+../Core/Src/difficulty.c:71:17:mapRangeDesc	32	static
+../Core/Src/difficulty.c:77:24:computeLevel	24	static
+../Core/Src/difficulty.c:104:13:recalculateFromFiltered	8	static
+../Core/Src/difficulty.c:115:6:Difficulty_Init	8	static
+../Core/Src/difficulty.c:123:6:Difficulty_Update	8	static
+../Core/Src/difficulty.c:139:10:Difficulty_GetRawValue	4	static
+../Core/Src/difficulty.c:144:17:Difficulty_GetLevel	4	static
+../Core/Src/difficulty.c:149:10:Difficulty_GetOnTimeMs	4	static
+../Core/Src/difficulty.c:154:10:Difficulty_GetOffTimeMs	4	static

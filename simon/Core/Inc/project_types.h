@@ -5,14 +5,14 @@
 #include <stdint.h>
 
 /* Colores disponibles en el juego */
-typedef enum
-{
-    SIMON_COLOR_ROJO = 0,
-    SIMON_COLOR_VERDE = 1,
-    SIMON_COLOR_AZUL = 2,
-    SIMON_COLOR_NARANJA = 3,
+// typedef enum
+// {
+//     SIMON_COLOR_ROJO = 0,
+//     SIMON_COLOR_VERDE = 1,
+//     SIMON_COLOR_AZUL = 2,
+//     SIMON_COLOR_NARANJA = 3,
     
-} SimonColor_aux;
+// } SimonColor_aux;
 
 typedef enum
 {

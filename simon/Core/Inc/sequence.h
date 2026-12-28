@@ -71,4 +71,7 @@ uint8_t Sequence_GetLength(void);
  */
 SimonColor Sequence_GetColor(uint8_t position);
 
+bool Sequence_GetStartNewGameDone(void);
+bool Sequence_SetStartNewGameDone(bool x);
+
 #endif /* SEQUENCE_H */

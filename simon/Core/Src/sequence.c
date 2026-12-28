@@ -12,6 +12,8 @@ static uint8_t length = 0;
 /* Contador para variar la semilla entre partidas */
 static uint32_t gameCounter = 0;
 
+bool startNewGameDone;
+
 
 /* Inicializa el generador pseudoaleatorio */
 static void initializeRandomSeed(void)
@@ -63,7 +65,10 @@ bool Sequence_StartNewGame(void)
 
     generateSequence();
 
+    startNewGameDone = true;
+
     return (length == SEQUENCE_MAX_LENGTH);
+    
 }
 
 
@@ -78,6 +83,8 @@ void Sequence_Reset(void)
     }
 
     length = 0;
+    startNewGameDone = false;
+
 }
 
 
@@ -122,4 +129,15 @@ SimonColor Sequence_GetColor(uint8_t position)
     }
 
     return colors[position];
+}
+
+
+bool Sequence_GetStartNewGameDone(void)
+{
+    return startNewGameDone;
+}
+
+bool Sequence_SetStartNewGameDone(bool x)
+{
+    return startNewGameDone=x;
 }

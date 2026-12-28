@@ -174,10 +174,12 @@ void Simon_StateIncreaser(bool changeState)
         if (resultadoComparacion == -1)
         {
             Simon_StateUpdater(true, SIMON_STATE_GAME_OVER);
+
         }
         else if (resultadoComparacion == 1)
         {
             Simon_StateUpdater(true, SIMON_STATE_GAME_WON);
+            
         }
     }
 

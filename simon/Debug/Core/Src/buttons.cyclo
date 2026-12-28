@@ -1,5 +1,5 @@
-../Core/Src/buttons.c:44:6:Buttons_Init	1
-../Core/Src/buttons.c:53:6:Buttons_Set_Enabled	1
-../Core/Src/buttons.c:60:6:Buttons_Reset	1
-../Core/Src/buttons.c:68:8:Buttons_Get_Pending	1
-../Core/Src/buttons.c:79:6:Buttons_EXTI_Callback	6
+../Core/Src/buttons.c:15:6:buttons_EXTI_Callback	7
+../Core/Src/buttons.c:37:9:debouncer	6
+../Core/Src/buttons.c:63:6:button_register_init	3
+../Core/Src/buttons.c:74:6:button_register_add	3
+../Core/Src/buttons.c:85:6:buttons_init	1

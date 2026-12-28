@@ -1,0 +1,273 @@
+#include "coordinator.h"
+
+#include "simon.h"
+#include "sequence.h"
+#include "buttons.h"
+#include "difficulty.h"
+#include "light.h"
+#include "led.h"
+#include "sound.h"
+
+
+/* Variables internas del coordinador */
+static SimonColor sequence[SEQUENCE_MAX_LENGTH];
+static bool sequence_obtained = false;
+
+/* Funciones privadas */
+static void processGame(void);
+
+static int8_t compareSequences(const SimonColor *generatedSequence,
+                               const SimonColor *playerSequence,
+                               uint8_t length);
+
+static bool secuenciaIniciada;
+
+static uint32_t tiempoObjetivoLedEncendido = 0U;
+static bool     LedActivoPorBoton   = false;
+
+/**
+ * @brief Inicializa el coordinador y los módulos.
+ */
+void Coordinator_Init(void)
+{
+    Simon_Init();
+    Sequence_Init();
+    buttons_init();
+    LED_Init();
+    Sound_Init();
+    Light_Init();
+
+    //Difficulty_Init(); //lo dejamos para el final xq led controla brillo
+    //que viene de un LDR
+    secuenciaIniciada=false;
+    
+}
+
+
+/**
+ * @brief Actualiza el coordinador.
+ *
+ * Ejecuta las operaciones de coordinación del juego.
+ */
+void Coordinator_Update(void)
+{
+    processGame();
+    LED_Update();
+    Sound_Update();
+    Light_Update(); 
+    LED_SetBrightness(Light_GetBrightness());
+    //Difficulty_Update(); 
+
+}
+
+
+/**
+ * @brief Consulta el estado actual de Simon y gestiona
+ * las acciones correspondientes a cada estado.
+ */
+static void processGame(void)
+{
+    SimonState currentState;
+    SimonTiming timing;
+    int8_t comparisonResult;
+
+    currentState = Simon_GetState();
+
+    switch (currentState)
+    {
+        case SIMON_STATE_IDLE:
+            if(!secuenciaIniciada)
+            {
+                Sequence_StartNewGame();
+                //button_init();
+                buttons_init();
+                Simon_StartGame();
+                sequence_obtained = false;
+                secuenciaIniciada =true;
+            }
+
+            if(debouncer(&buttonStart) && secuenciaIniciada)
+            {
+                Simon_StateIncreaser(true);
+                secuenciaIniciada=false;
+            }
+
+            break;
+
+        case SIMON_STATE_SHOWING_SEQUENCE:
+            
+            if (sequence_obtained == false)
+            {
+                if (Sequence_GetSequence(sequence,SEQUENCE_MAX_LENGTH) == true)
+                {
+                    sequence_obtained = true;
+                }
+            }
+
+            if (sequence_obtained == true)
+            {
+                if (!LED_GetPlaying() && !LED_GetPlayed())
+                {
+                    //Difficulty_GetTiming(&timing);
+                    //Cuanto tiempo debo poner como on y cuando debo poner como Off
+                    //en ms, por ejemplo 500U es equivalente a 500ms
+                    timing.onTimeMs=500U;
+                    timing.offTimeMs=300U;
+                    LED_PlayColors(sequence, Simon_GetLevel(),timing.onTimeMs,timing.offTimeMs);
+                }
+
+                if (!LED_GetPlaying() && LED_GetPlayed())
+                {
+                    Simon_StateIncreaser(true);
+                    LED_SetPlayed(false);
+                    sequence_obtained = false;
+                }
+            }
+
+            break;
+
+
+        case SIMON_STATE_WAITING_INPUT:
+            // uint32_t ahora = HAL_GetTick();
+            // uint32_t captura_tiempo_boton_presionado;
+            // uint32_t tiempo_led_permanece_encendido=1000U;
+
+            uint32_t ahora = HAL_GetTick();
+            const uint32_t tiempoLedEncendido = 1000U;
+            if (debouncer(&buttonRojo))
+            {
+                // captura_tiempo_boton_presionado=HAL_GetTick();
+                // Led_TurnOnOneColor(SIMON_COLOR_RED);
+                LED_ShowColor(SIMON_COLOR_RED);
+                tiempoObjetivoLedEncendido = ahora + tiempoLedEncendido;
+                LedActivoPorBoton   = true;
+                button_register_add(&button_register, SIMON_COLOR_RED);
+            }
+            if (debouncer(&buttonVerde))
+            {
+                // captura_tiempo_boton_presionado=HAL_GetTick();
+                // Led_TurnOnOneColor(SIMON_COLOR_GREEN);
+
+                LED_ShowColor(SIMON_COLOR_GREEN);
+                tiempoObjetivoLedEncendido = ahora + tiempoLedEncendido;
+                LedActivoPorBoton   = true;
+                button_register_add(&button_register, SIMON_COLOR_GREEN);
+            }
+            if (debouncer(&buttonAzul))
+            {
+                // captura_tiempo_boton_presionado=HAL_GetTick();
+                // Led_TurnOnOneColor(SIMON_COLOR_BLUE);
+                LED_ShowColor(SIMON_COLOR_BLUE);
+                tiempoObjetivoLedEncendido = ahora + tiempoLedEncendido;
+                LedActivoPorBoton   = true;
+                button_register_add(&button_register, SIMON_COLOR_BLUE);
+            }
+            if (debouncer(&buttonNaranja))
+            {
+                // captura_tiempo_boton_presionado=HAL_GetTick();
+                // Led_TurnOnOneColor(SIMON_COLOR_YELLOW);
+                LED_ShowColor(SIMON_COLOR_YELLOW);
+                tiempoObjetivoLedEncendido = ahora + tiempoLedEncendido;
+                LedActivoPorBoton   = true;
+                button_register_add(&button_register, SIMON_COLOR_YELLOW);
+            }
+            if(debouncer(&buttonReset))
+            {
+                //Simon_reset();
+            }
+            if(button_register.n_pulsaciones >= Simon_GetLevel())
+            {
+                LED_AllOff();
+                LedActivoPorBoton = false;
+                Simon_StateIncreaser(true);
+                
+            }
+            // if(ahora>=captura_tiempo_boton_presionado+tiempo_led_permanece_encendido)
+            // {
+            //     Led_TurnOffOneColor(SIMON_COLOR_RED);
+            //     Led_TurnOffOneColor(SIMON_COLOR_GREEN);
+            //     Led_TurnOffOneColor(SIMON_COLOR_BLUE);
+            //     Led_TurnOffOneColor(SIMON_COLOR_YELLOW);
+            // }
+            if (LedActivoPorBoton && ((int32_t)(ahora - tiempoObjetivoLedEncendido) >= 0))
+            {
+                LED_AllOff();
+                LedActivoPorBoton = false;
+            }
+
+            break;
+
+        case SIMON_STATE_ROUND_COMPLETED:
+            comparisonResult = compareSequences(sequence,button_register.registro,Simon_GetLevel());
+            if( comparisonResult == 1)
+            {
+                Simon_SetComparisonResult(comparisonResult);
+                buttons_init();
+                Simon_StateIncreaser(true);
+            } 
+            else if (comparisonResult == -1) 
+            {
+                Simon_SetComparisonResult(comparisonResult);
+                buttons_init();
+                Simon_StateIncreaser(true);
+            }
+            else if (comparisonResult == -99) 
+            {
+            //aqui va un breakpoint
+            }
+
+            break;
+
+        case SIMON_STATE_GAME_OVER:
+
+            if (!Sound_GetPlaying() && !Sound_GetPlayed())
+            {
+                Sound_Play_GameOver();
+            }
+
+            if (!Sound_GetPlaying() && Sound_GetPlayed())
+            {
+                Simon_StateIncreaser(true);
+                Sound_SetPlayed(false);
+            }
+
+            break;
+
+        case SIMON_STATE_GAME_WON:
+ 
+            if (!Sound_GetPlaying() && !Sound_GetPlayed())
+            {
+                Sound_Play_Won();
+            }
+
+            if (!Sound_GetPlaying() && Sound_GetPlayed())
+            {
+                Simon_StateIncreaser(true);
+                Sound_SetPlayed(false);
+            }
+                
+            break;
+
+        default:
+            break;
+    }
+}
+
+static int8_t compareSequences(const SimonColor *generatedSequence,
+                               const SimonColor *playerSequence,
+                               uint8_t length){
+    uint8_t i;
+    if (generatedSequence == NULL || playerSequence == NULL || length == 0)
+    {
+        return -99;//error
+    }
+    for (i = 0; i < length; i++)
+    {
+        if (generatedSequence[i] != playerSequence[i])
+        {
+            return -1;//nok
+        }
+    }
+
+    return 1;//ok
+}

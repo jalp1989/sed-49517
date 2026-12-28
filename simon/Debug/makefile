@@ -60,8 +60,8 @@ all: main-build
 main-build: simon.elf secondary-outputs
 
 # Tool invocations
-simon.elf simon.map: $(OBJS) $(USER_OBJS) C:\Users\JP\Documents\STM32Cube\projects\simon\STM32F411VETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "simon.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\JP\Documents\STM32Cube\projects\simon\STM32F411VETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="simon.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+simon.elf simon.map: $(OBJS) $(USER_OBJS) C:\Users\JP\Documents\STM32Cube\sed-49517\simon\STM32F411VETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "simon.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\JP\Documents\STM32Cube\sed-49517\simon\STM32F411VETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="simon.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

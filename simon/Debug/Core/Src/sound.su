@@ -1,0 +1,11 @@
+../Core/Src/sound.c:83:13:setTone	24	static
+../Core/Src/sound.c:108:13:startMelody	16	static
+../Core/Src/sound.c:124:6:Sound_Init	8	static
+../Core/Src/sound.c:136:6:Sound_Update	8	static
+../Core/Src/sound.c:162:6:Sound_Play	16	static
+../Core/Src/sound.c:170:6:Sound_Play_Won	8	static
+../Core/Src/sound.c:175:6:Sound_Play_GameOver	8	static
+../Core/Src/sound.c:180:6:Sound_Stop	8	static
+../Core/Src/sound.c:186:6:Sound_GetPlaying	8	static
+../Core/Src/sound.c:194:6:Sound_GetPlayed	4	static
+../Core/Src/sound.c:199:6:Sound_SetPlayed	16	static

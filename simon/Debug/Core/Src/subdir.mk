@@ -6,11 +6,14 @@
 # Add inputs and outputs from these tool invocations to the build variables 
 C_SRCS += \
 ../Core/Src/buttons.c \
-../Core/Src/game.c \
-../Core/Src/hardware.c \
-../Core/Src/leds.c \
+../Core/Src/coordinator.c \
+../Core/Src/difficulty.c \
+../Core/Src/led.c \
+../Core/Src/light.c \
 ../Core/Src/main.c \
 ../Core/Src/sequence.c \
+../Core/Src/simon.c \
+../Core/Src/sound.c \
 ../Core/Src/stm32f4xx_hal_msp.c \
 ../Core/Src/stm32f4xx_it.c \
 ../Core/Src/syscalls.c \
@@ -19,11 +22,14 @@ C_SRCS += \
 
 OBJS += \
 ./Core/Src/buttons.o \
-./Core/Src/game.o \
-./Core/Src/hardware.o \
-./Core/Src/leds.o \
+./Core/Src/coordinator.o \
+./Core/Src/difficulty.o \
+./Core/Src/led.o \
+./Core/Src/light.o \
 ./Core/Src/main.o \
 ./Core/Src/sequence.o \
+./Core/Src/simon.o \
+./Core/Src/sound.o \
 ./Core/Src/stm32f4xx_hal_msp.o \
 ./Core/Src/stm32f4xx_it.o \
 ./Core/Src/syscalls.o \
@@ -32,11 +38,14 @@ OBJS += \
 
 C_DEPS += \
 ./Core/Src/buttons.d \
-./Core/Src/game.d \
-./Core/Src/hardware.d \
-./Core/Src/leds.d \
+./Core/Src/coordinator.d \
+./Core/Src/difficulty.d \
+./Core/Src/led.d \
+./Core/Src/light.d \
 ./Core/Src/main.d \
 ./Core/Src/sequence.d \
+./Core/Src/simon.d \
+./Core/Src/sound.d \
 ./Core/Src/stm32f4xx_hal_msp.d \
 ./Core/Src/stm32f4xx_it.d \
 ./Core/Src/syscalls.d \
@@ -51,7 +60,7 @@ Core/Src/%.o Core/Src/%.su Core/Src/%.cyclo: ../Core/Src/%.c Core/Src/subdir.mk
 clean: clean-Core-2f-Src
 
 clean-Core-2f-Src:
-	-$(RM) ./Core/Src/buttons.cyclo ./Core/Src/buttons.d ./Core/Src/buttons.o ./Core/Src/buttons.su ./Core/Src/game.cyclo ./Core/Src/game.d ./Core/Src/game.o ./Core/Src/game.su ./Core/Src/hardware.cyclo ./Core/Src/hardware.d ./Core/Src/hardware.o ./Core/Src/hardware.su ./Core/Src/leds.cyclo ./Core/Src/leds.d ./Core/Src/leds.o ./Core/Src/leds.su ./Core/Src/main.cyclo ./Core/Src/main.d ./Core/Src/main.o ./Core/Src/main.su ./Core/Src/sequence.cyclo ./Core/Src/sequence.d ./Core/Src/sequence.o ./Core/Src/sequence.su ./Core/Src/stm32f4xx_hal_msp.cyclo ./Core/Src/stm32f4xx_hal_msp.d ./Core/Src/stm32f4xx_hal_msp.o ./Core/Src/stm32f4xx_hal_msp.su ./Core/Src/stm32f4xx_it.cyclo ./Core/Src/stm32f4xx_it.d ./Core/Src/stm32f4xx_it.o ./Core/Src/stm32f4xx_it.su ./Core/Src/syscalls.cyclo ./Core/Src/syscalls.d ./Core/Src/syscalls.o ./Core/Src/syscalls.su ./Core/Src/sysmem.cyclo ./Core/Src/sysmem.d ./Core/Src/sysmem.o ./Core/Src/sysmem.su ./Core/Src/system_stm32f4xx.cyclo ./Core/Src/system_stm32f4xx.d ./Core/Src/system_stm32f4xx.o ./Core/Src/system_stm32f4xx.su
+	-$(RM) ./Core/Src/buttons.cyclo ./Core/Src/buttons.d ./Core/Src/buttons.o ./Core/Src/buttons.su ./Core/Src/coordinator.cyclo ./Core/Src/coordinator.d ./Core/Src/coordinator.o ./Core/Src/coordinator.su ./Core/Src/difficulty.cyclo ./Core/Src/difficulty.d ./Core/Src/difficulty.o ./Core/Src/difficulty.su ./Core/Src/led.cyclo ./Core/Src/led.d ./Core/Src/led.o ./Core/Src/led.su ./Core/Src/light.cyclo ./Core/Src/light.d ./Core/Src/light.o ./Core/Src/light.su ./Core/Src/main.cyclo ./Core/Src/main.d ./Core/Src/main.o ./Core/Src/main.su ./Core/Src/sequence.cyclo ./Core/Src/sequence.d ./Core/Src/sequence.o ./Core/Src/sequence.su ./Core/Src/simon.cyclo ./Core/Src/simon.d ./Core/Src/simon.o ./Core/Src/simon.su ./Core/Src/sound.cyclo ./Core/Src/sound.d ./Core/Src/sound.o ./Core/Src/sound.su ./Core/Src/stm32f4xx_hal_msp.cyclo ./Core/Src/stm32f4xx_hal_msp.d ./Core/Src/stm32f4xx_hal_msp.o ./Core/Src/stm32f4xx_hal_msp.su ./Core/Src/stm32f4xx_it.cyclo ./Core/Src/stm32f4xx_it.d ./Core/Src/stm32f4xx_it.o ./Core/Src/stm32f4xx_it.su ./Core/Src/syscalls.cyclo ./Core/Src/syscalls.d ./Core/Src/syscalls.o ./Core/Src/syscalls.su ./Core/Src/sysmem.cyclo ./Core/Src/sysmem.d ./Core/Src/sysmem.o ./Core/Src/sysmem.su ./Core/Src/system_stm32f4xx.cyclo ./Core/Src/system_stm32f4xx.d ./Core/Src/system_stm32f4xx.o ./Core/Src/system_stm32f4xx.su
 
 .PHONY: clean-Core-2f-Src
 

@@ -1,5 +1,6 @@
 #include "main.h"
 #include "light.h"
+//#include "led.h"
 
 /* Handle del ADC1 creado por CubeMX en main.c */
 extern ADC_HandleTypeDef hadc1;
@@ -107,6 +108,9 @@ void Light_Update(void)
     filteredLight = (uint16_t)((3U * filteredLight + rawToLight(rawValue)) / 4U);
 
     brightness = lightToBrightness(filteredLight);
+
+    //LED_SetBrightness(brightness);
+
 }
 
 Brightness Light_GetBrightness(void)

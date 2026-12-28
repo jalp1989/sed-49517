@@ -1,0 +1,4 @@
+../Core/Src/coordinator.c:31:6:Coordinator_Init	1
+../Core/Src/coordinator.c:52:6:Coordinator_Update	1
+../Core/Src/coordinator.c:68:13:processGame	34
+../Core/Src/coordinator.c:256:15:compareSequences	6

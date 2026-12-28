@@ -39,6 +39,6 @@ void Coordinator_DispatchEvents(void);
  *
  * @param GPIO_Pin Pin que ha generado la interrupción.
  */
-void Coordinator_EXTI_Callback(uint16_t GPIO_Pin);
+//void Coordinator_EXTI_Callback(uint16_t GPIO_Pin);
 
 #endif /* COORDINATOR_H */

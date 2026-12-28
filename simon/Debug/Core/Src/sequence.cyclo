@@ -1,3 +1,11 @@
-../Core/Src/sequence.c:15:6:Sequence_Init	1
-../Core/Src/sequence.c:21:6:Sequence_Generate	2
-../Core/Src/sequence.c:30:9:Sequence_Get	2
+../Core/Src/sequence.c:19:13:initializeRandomSeed	1
+../Core/Src/sequence.c:32:19:generateRandomColor	1
+../Core/Src/sequence.c:39:13:generateSequence	2
+../Core/Src/sequence.c:53:6:Sequence_Init	1
+../Core/Src/sequence.c:60:6:Sequence_StartNewGame	1
+../Core/Src/sequence.c:76:6:Sequence_Reset	2
+../Core/Src/sequence.c:92:6:Sequence_GetSequence	4
+../Core/Src/sequence.c:117:9:Sequence_GetLength	1
+../Core/Src/sequence.c:124:12:Sequence_GetColor	2
+../Core/Src/sequence.c:135:6:Sequence_GetStartNewGameDone	1
+../Core/Src/sequence.c:140:6:Sequence_SetStartNewGameDone	1

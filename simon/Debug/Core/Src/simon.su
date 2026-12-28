@@ -1,0 +1,8 @@
+../Core/Src/simon.c:18:6:Simon_Init	4	static
+../Core/Src/simon.c:32:6:Simon_StartGame	4	static
+../Core/Src/simon.c:46:12:Simon_GetState	4	static
+../Core/Src/simon.c:57:9:Simon_GetLevel	4	static
+../Core/Src/simon.c:71:9:Simon_GetSequenceLength	4	static
+../Core/Src/simon.c:89:6:Simon_SetComparisonResult	16	static
+../Core/Src/simon.c:109:6:Simon_StateUpdater	16	static
+../Core/Src/simon.c:136:6:Simon_StateIncreaser	16	static

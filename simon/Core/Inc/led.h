@@ -78,4 +78,8 @@ void LED_ShowColor(SimonColor color);
  */
 void LED_AllOff(void);
 
+// void Led_TurnOnOneColor(SimonColor Color);
+
+// void Led_TurnOffOneColor(SimonColor Color);
+
 #endif /* LED_H */

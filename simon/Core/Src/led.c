@@ -11,6 +11,21 @@ extern TIM_HandleTypeDef htim4;
 #define LED_NUM_COLORS       4U
 #define LED_MAX_BRIGHTNESS   100U
 
+
+//Alumbra leds al pulsar
+
+
+#define LED_GREEN_PORT          GPIOD
+#define LED_GREEN_PIN           GPIO_PIN_12   /* Verde  - Eje X */
+#define LED_YELLOW_PORT         GPIOD
+#define LED_YELLOW_PIN          GPIO_PIN_13   /* Naranja - Eje Y */
+#define LED_RED_PORT            GPIOD
+#define LED_RED_PIN             GPIO_PIN_14   /* Rojo   - Eje Z */
+#define LED_BLUE_PORT           GPIOD
+#define LED_BLUE_PIN            GPIO_PIN_15   /* naranja   - Eje Z */
+
+
+
 /* Canal del TIM4 de cada color, en el orden de SimonColor:
    RED = 0, GREEN = 1, BLUE = 2, YELLOW = 3 */
 static const uint32_t colorChannel[LED_NUM_COLORS] =
@@ -195,7 +210,7 @@ bool LED_GetPlaying(void)
 {
     /* Se avanza aquí también para que funcione aunque el
        Coordinator no llame a LED_Update() */
-    LED_Update();
+    //LED_Update(); lo comento porque ya lo invoco el update de coordinator
     return playing;
 }
 
@@ -208,3 +223,43 @@ void LED_SetPlayed(bool newPlayed)
 {
     played = newPlayed;
 }
+
+// void Led_TurnOnOneColor(SimonColor Color)
+// {
+//     if (Color == SIMON_COLOR_RED)
+//     {
+//     HAL_GPIO_WritePin(LED_RED_PORT, LED_RED_PIN, GPIO_PIN_SET);
+//     }
+//     if (Color == SIMON_COLOR_GREEN)
+//     {
+//     HAL_GPIO_WritePin(LED_GREEN_PORT, LED_GREEN_PIN, GPIO_PIN_SET);
+//     }
+//     if (Color == SIMON_COLOR_BLUE)
+//     {
+//     HAL_GPIO_WritePin(LED_BLUE_PORT, LED_BLUE_PIN, GPIO_PIN_SET);
+//     }
+//     if (Color == SIMON_COLOR_YELLOW)
+//     {
+//     HAL_GPIO_WritePin(LED_YELLOW_PORT, LED_YELLOW_PIN, GPIO_PIN_SET);
+//     }
+// }
+
+// void Led_TurnOffOneColor(SimonColor Color)
+// {
+//     if (Color == SIMON_COLOR_RED)
+//     {
+//     HAL_GPIO_WritePin(LED_RED_PORT, LED_RED_PIN, GPIO_PIN_RESET);
+//     }
+//     if (Color == SIMON_COLOR_GREEN)
+//     {
+//     HAL_GPIO_WritePin(LED_GREEN_PORT, LED_GREEN_PIN, GPIO_PIN_RESET);
+//     }
+//     if (Color == SIMON_COLOR_BLUE)
+//     {
+//     HAL_GPIO_WritePin(LED_BLUE_PORT, LED_BLUE_PIN, GPIO_PIN_RESET);
+//     }
+//     if (Color == SIMON_COLOR_YELLOW)
+//     {
+//     HAL_GPIO_WritePin(LED_YELLOW_PORT, LED_YELLOW_PIN, GPIO_PIN_RESET);
+//     }
+// }

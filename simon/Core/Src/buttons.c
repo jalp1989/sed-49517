@@ -12,7 +12,7 @@ button buttonReset   = {0U, Boton_reset_Pin, Boton_reset_GPIO_Port, 0U, 0U};
 
 ButtonRegister button_register;
 
-void Buttons_EXTI_Callback(uint16_t GPIO_Pin)
+void buttons_EXTI_Callback(uint16_t GPIO_Pin)
 {
   if (GPIO_Pin == buttonRojo.pin) {
     buttonRojo.flag = 1U;
@@ -40,7 +40,8 @@ uint8_t debouncer(button* b)
     return 0U;
   }
 
-  if (HAL_GPIO_ReadPin(b->port, b->pin) == GPIO_PIN_SET) {
+  if (HAL_GPIO_ReadPin(b->port, b->pin) == GPIO_PIN_SET)
+  {
     uint32_t now = HAL_GetTick();
     if ((now - b->lastDebounceTime) > DEBOUNCE_MS) {
       b->lastDebounceTime = now;

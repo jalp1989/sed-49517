@@ -35,6 +35,6 @@ void buttons_init(void);
 uint8_t debouncer(button* b);
 void button_register_init(ButtonRegister* reg);
 void button_register_add(ButtonRegister* reg, SimonColor color);
-void Buttons_EXTI_Callback(uint16_t GPIO_Pin);
+void buttons_EXTI_Callback(uint16_t GPIO_Pin);
 
 #endif /* BUTTONS_H */
