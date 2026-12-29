@@ -19,7 +19,8 @@ extern ADC_HandleTypeDef hadc1;
 #define LIGHT_LDR_TO_VCC      1
 
 #define LIGHT_ADC_CHANNEL     ADC_CHANNEL_11
-#define LIGHT_ADC_MAX         4095U   /* ADC de 12 bits            */
+#define LIGHT_ADC_MAX         4095U   /* ADC de 12 bits
+             */
 
 /* Rango de brillo de salida (%). Mínimo > 0 para que los LED
    se sigan viendo aunque esté oscuro. */

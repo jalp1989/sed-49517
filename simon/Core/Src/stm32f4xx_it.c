@@ -248,9 +248,23 @@ void EXTI9_5_IRQHandler(void)
   /* USER CODE BEGIN EXTI9_5_IRQn 0 */
 
   /* USER CODE END EXTI9_5_IRQn 0 */
-  HAL_GPIO_EXTI_IRQHandler(Boton_naranja_Pin);
-  HAL_GPIO_EXTI_IRQHandler(Boton_start_Pin);
-  HAL_GPIO_EXTI_IRQHandler(Boton_reset_Pin);
+  //HAL_GPIO_EXTI_IRQHandler(Boton_naranja_Pin);
+  //HAL_GPIO_EXTI_IRQHandler(Boton_start_Pin);
+  //HAL_GPIO_EXTI_IRQHandler(Boton_reset_Pin);
+
+
+  if (__HAL_GPIO_EXTI_GET_IT(Boton_naranja_Pin) != RESET)
+  {
+    HAL_GPIO_EXTI_IRQHandler(Boton_naranja_Pin);
+  }
+  if (__HAL_GPIO_EXTI_GET_IT(Boton_azul_Pin) != RESET)
+  {
+    HAL_GPIO_EXTI_IRQHandler(Boton_azul_Pin);
+  }
+  if (__HAL_GPIO_EXTI_GET_IT(Boton_reset_Pin) != RESET)
+  {
+    HAL_GPIO_EXTI_IRQHandler(Boton_reset_Pin);
+  }
   /* USER CODE BEGIN EXTI9_5_IRQn 1 */
 
   /* USER CODE END EXTI9_5_IRQn 1 */

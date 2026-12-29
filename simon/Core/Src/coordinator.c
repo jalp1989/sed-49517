@@ -144,7 +144,7 @@ static void processGame(void)
             // uint32_t tiempo_led_permanece_encendido=1000U;
         	nivel_actual = Simon_GetLevel();
             uint32_t ahora = HAL_GetTick();
-            const uint32_t tiempoLedEncendido = 500U;
+            const uint32_t tiempoLedEncendido = 5000U;
             if (debouncer(&buttonRojo) && !LedActivoPorBoton)
             {
                 // captura_tiempo_boton_presionado=HAL_GetTick();
@@ -254,6 +254,7 @@ static void processGame(void)
             break;
 
         case SIMON_STATE_GAME_WON:
+        	nivel_actual = Simon_GetLevel();
         	if (nivel_actual == Simon_GetLevel())
         	{
             if (!Sound_GetPlaying() && !Sound_GetPlayed())

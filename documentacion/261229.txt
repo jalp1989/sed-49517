@@ -1,0 +1,50 @@
+si le doy al boton que controla el mismo color no gano - no le daba tiempo a ej
+ecutar la instruccion de añadir boton al vector
+
+sequence[0]
+button_register.registro[0]
+no se regenera la semilla de 100 elementos 
+si gano no incrementa nivel
+
+
+
+arreglado problema de actualizar la semilla
+arreglado nivel
+botones excepto el azul probamos
+
+
+boton azul no funciona vamos a cambiar de pin 
+
+
+PB0 RED (LED)
+PB1 GREEN (LED)
+PB2 
+BP5 NARANJA (LED) 
+
+botones y led ok
+buzzer ok
+
+void EXTI9_5_IRQHandler(void)
+{
+  /* USER CODE BEGIN EXTI9_5_IRQn 0 */
+
+  /* USER CODE END EXTI9_5_IRQn 0 */
+  if (__HAL_GPIO_EXTI_GET_IT(Boton_naranja_Pin) != RESET)
+  {
+    HAL_GPIO_EXTI_IRQHandler(Boton_naranja_Pin);
+  }
+  if (__HAL_GPIO_EXTI_GET_IT(Boton_azul_Pin) != RESET)
+  {
+    HAL_GPIO_EXTI_IRQHandler(Boton_azul_Pin);
+  }
+  if (__HAL_GPIO_EXTI_GET_IT(Boton_reset_Pin) != RESET)
+  {
+    HAL_GPIO_EXTI_IRQHandler(Boton_reset_Pin);
+  }
+  /* USER CODE BEGIN EXTI9_5_IRQn 1 */
+
+  /* USER CODE END EXTI9_5_IRQn 1 */
+}
+
+resistencia de 5,1k para ldr
+y 1k para buzzer
