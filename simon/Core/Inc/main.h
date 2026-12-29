@@ -91,8 +91,9 @@ void Error_Handler(void);
 #define Boton_reset_EXTI_IRQn EXTI9_5_IRQn
 
 /* USER CODE BEGIN Private defines */
-#define DEBOUNCE_MS 50U
-#define DEBOUNCE_COUNTS 3U
+//#define DEBOUNCE_MS 50U
+#define DEBOUNCE_MS 30U
+#define DEBOUNCE_COUNTS 4U
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus

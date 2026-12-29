@@ -31,6 +31,7 @@ void buttons_EXTI_Callback(uint16_t GPIO_Pin)
   }
   if (GPIO_Pin == buttonAzul.pin) {
     buttonAzul.flag = 1U;
+
   }
   if (GPIO_Pin == buttonNaranja.pin) {
     buttonNaranja.flag = 1U;
@@ -40,7 +41,7 @@ void buttons_EXTI_Callback(uint16_t GPIO_Pin)
     //marca1=true;
   }
   if (GPIO_Pin == buttonReset.pin) {
-    //buttonReset.flag = 1U;
+    buttonReset.flag = 1U;
   }
 }
 

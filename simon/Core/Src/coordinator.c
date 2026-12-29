@@ -27,6 +27,8 @@ static bool     LedActivoPorBoton   = false;
 
 static bool     error   = false;
 
+static uint8_t nivel_actual;
+
 SimonState estado_actual;
 /**
  * @brief Inicializa el coordinador y los módulos.
@@ -104,7 +106,7 @@ static void processGame(void)
             break;
 
         case SIMON_STATE_SHOWING_SEQUENCE:
-            
+        	nivel_actual = Simon_GetLevel();
             if (sequence_obtained == false)
             {
                 if (Sequence_GetSequence(sequence,SEQUENCE_MAX_LENGTH) == true)
@@ -140,57 +142,54 @@ static void processGame(void)
             // uint32_t ahora = HAL_GetTick();
             // uint32_t captura_tiempo_boton_presionado;
             // uint32_t tiempo_led_permanece_encendido=1000U;
-
+        	nivel_actual = Simon_GetLevel();
             uint32_t ahora = HAL_GetTick();
-            const uint32_t tiempoLedEncendido = 1000U;
-            if (debouncer(&buttonRojo))
+            const uint32_t tiempoLedEncendido = 500U;
+            if (debouncer(&buttonRojo) && !LedActivoPorBoton)
             {
                 // captura_tiempo_boton_presionado=HAL_GetTick();
                 // Led_TurnOnOneColor(SIMON_COLOR_RED);
+            	button_register_add(&button_register, SIMON_COLOR_RED);
                 LED_ShowColor(SIMON_COLOR_RED);
                 tiempoObjetivoLedEncendido = ahora + tiempoLedEncendido;
                 LedActivoPorBoton   = true;
-                button_register_add(&button_register, SIMON_COLOR_RED);
+
             }
-            if (debouncer(&buttonVerde))
+            if (debouncer(&buttonVerde) && !LedActivoPorBoton)
             {
                 // captura_tiempo_boton_presionado=HAL_GetTick();
                 // Led_TurnOnOneColor(SIMON_COLOR_GREEN);
-
+            	button_register_add(&button_register, SIMON_COLOR_GREEN);
                 LED_ShowColor(SIMON_COLOR_GREEN);
                 tiempoObjetivoLedEncendido = ahora + tiempoLedEncendido;
                 LedActivoPorBoton   = true;
-                button_register_add(&button_register, SIMON_COLOR_GREEN);
+
             }
-            if (debouncer(&buttonAzul))
+            if (debouncer(&buttonAzul) && !LedActivoPorBoton)
             {
                 // captura_tiempo_boton_presionado=HAL_GetTick();
                 // Led_TurnOnOneColor(SIMON_COLOR_BLUE);
+            	button_register_add(&button_register, SIMON_COLOR_BLUE);
                 LED_ShowColor(SIMON_COLOR_BLUE);
                 tiempoObjetivoLedEncendido = ahora + tiempoLedEncendido;
                 LedActivoPorBoton   = true;
-                button_register_add(&button_register, SIMON_COLOR_BLUE);
+
             }
-            if (debouncer(&buttonNaranja))
+            if (debouncer(&buttonNaranja)&& !LedActivoPorBoton)
             {
                 // captura_tiempo_boton_presionado=HAL_GetTick();
                 // Led_TurnOnOneColor(SIMON_COLOR_YELLOW);
+            	button_register_add(&button_register, SIMON_COLOR_YELLOW);
                 LED_ShowColor(SIMON_COLOR_YELLOW);
                 tiempoObjetivoLedEncendido = ahora + tiempoLedEncendido;
                 LedActivoPorBoton   = true;
-                button_register_add(&button_register, SIMON_COLOR_YELLOW);
+
             }
             if(debouncer(&buttonReset))
             {
                 //Simon_reset();
             }
-            if(button_register.n_pulsaciones >= Simon_GetLevel())
-            {
-                LED_AllOff();
-                LedActivoPorBoton = false;
-                Simon_StateIncreaser(true);
-                
-            }
+
             // if(ahora>=captura_tiempo_boton_presionado+tiempo_led_permanece_encendido)
             // {
             //     Led_TurnOffOneColor(SIMON_COLOR_RED);
@@ -204,9 +203,18 @@ static void processGame(void)
                 LedActivoPorBoton = false;
             }
 
+            if((button_register.n_pulsaciones >= Simon_GetLevel()) && !LedActivoPorBoton)
+            {
+            	LED_AllOff();
+            	LedActivoPorBoton = false;
+            	Simon_StateIncreaser(true);
+
+           }
+
             break;
 
         case SIMON_STATE_ROUND_COMPLETED:
+        	nivel_actual = Simon_GetLevel();
             comparisonResult = compareSequences(sequence,button_register.registro,Simon_GetLevel());
             if( comparisonResult == 1)
             {
@@ -229,7 +237,9 @@ static void processGame(void)
             break;
 
         case SIMON_STATE_GAME_OVER:
-
+        	nivel_actual = Simon_GetLevel();
+        	if (nivel_actual == Simon_GetLevel())
+        	{
             if (!Sound_GetPlaying() && !Sound_GetPlayed())
             {
                 Sound_Play_GameOver();
@@ -240,11 +250,12 @@ static void processGame(void)
                 Simon_StateIncreaser(true);
                 Sound_SetPlayed(false);
             }
-
+        	}
             break;
 
         case SIMON_STATE_GAME_WON:
- 
+        	if (nivel_actual == Simon_GetLevel())
+        	{
             if (!Sound_GetPlaying() && !Sound_GetPlayed())
             {
                 Sound_Play_Won();
@@ -255,7 +266,7 @@ static void processGame(void)
                 Simon_StateIncreaser(true);
                 Sound_SetPlayed(false);
             }
-                
+        	}
             break;
 
         default:

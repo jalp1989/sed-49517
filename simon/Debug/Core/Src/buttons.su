@@ -1,5 +1,5 @@
 ../Core/Src/buttons.c:24:6:buttons_EXTI_Callback	16	static
-../Core/Src/buttons.c:47:9:debouncer	24	static
-../Core/Src/buttons.c:73:6:button_register_init	24	static
-../Core/Src/buttons.c:84:6:button_register_add	16	static
-../Core/Src/buttons.c:95:6:buttons_init	8	static
+../Core/Src/buttons.c:48:9:debouncer	24	static
+../Core/Src/buttons.c:74:6:button_register_init	24	static
+../Core/Src/buttons.c:85:6:button_register_add	16	static
+../Core/Src/buttons.c:96:6:buttons_init	8	static
