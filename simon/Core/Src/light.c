@@ -3,7 +3,9 @@
 //#include "led.h"
 
 /* Handle del ADC1 creado por CubeMX en main.c */
-extern ADC_HandleTypeDef hadc1;
+//extern ADC_HandleTypeDef hadc1;
+
+extern volatile uint16_t adc_dma_buf[];
 
 /* ------------------------------------------------------------------ */
 /* Configuración (cambiar aquí si el hardware es distinto)             */
@@ -18,7 +20,13 @@ extern ADC_HandleTypeDef hadc1;
  */
 #define LIGHT_LDR_TO_VCC      1
 
-#define LIGHT_ADC_CHANNEL     ADC_CHANNEL_11
+//#define LIGHT_ADC_CHANNEL     ADC_CHANNEL_11
+
+/* Índice dentro de adc_dma_buf correspondiente a PC1 (IN11):
+ * - 1U si Rank 1 = IN10 (PC0) y Rank 2 = IN11 (PC1)
+ * - 0U si pruebas temporalmente con 1 sola conversión (solo PC1) */
+#define LIGHT_DMA_INDEX       1U //NO MODIFICAR 
+
 #define LIGHT_ADC_MAX         4095U   /* ADC de 12 bits
              */
 
@@ -49,22 +57,31 @@ static uint32_t   lastReadTick  = 0;
 /* Selecciona el canal de la LDR, hace una conversión y la devuelve */
 static uint16_t readLdr(void)
 {
-    ADC_ChannelConfTypeDef config = {0};
-    uint16_t value = rawValue;   /* si falla, se mantiene la anterior */
+    // ADC_ChannelConfTypeDef config = {0};
+    // uint16_t value = rawValue;   /* si falla, se mantiene la anterior */
 
-    config.Channel      = LIGHT_ADC_CHANNEL;
-    config.Rank         = 1;
-    config.SamplingTime = ADC_SAMPLETIME_84CYCLES;
-    HAL_ADC_ConfigChannel(&hadc1, &config);
+    // config.Channel      = LIGHT_ADC_CHANNEL;
+    // config.Rank         = 1;
+    // config.SamplingTime = ADC_SAMPLETIME_84CYCLES;
+    // HAL_ADC_ConfigChannel(&hadc1, &config);
 
-    HAL_ADC_Start(&hadc1);
-    if (HAL_ADC_PollForConversion(&hadc1, 10) == HAL_OK)
-    {
-        value = (uint16_t)HAL_ADC_GetValue(&hadc1);
-    }
-    HAL_ADC_Stop(&hadc1);
+    // HAL_ADC_Start(&hadc1);
+    // if (HAL_ADC_PollForConversion(&hadc1, 10) == HAL_OK)
+    // {
+    //     value = (uint16_t)HAL_ADC_GetValue(&hadc1);
+    // }
+    // HAL_ADC_Stop(&hadc1);
+
+    // return value;
+
+    uint16_t value;
+
+    __disable_irq();
+    value = adc_dma_buf[LIGHT_DMA_INDEX];
+    __enable_irq();
 
     return value;
+
 }
 
 /* Pasa la lectura a "cantidad de luz" (0 = oscuro, 4095 = mucha luz) */
