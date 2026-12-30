@@ -1,7 +1,7 @@
-../Core/Src/light.c:46:17:readLdr	2
-../Core/Src/light.c:67:17:rawToLight	1
-../Core/Src/light.c:77:19:lightToBrightness	1
-../Core/Src/light.c:89:6:Light_Init	1
-../Core/Src/light.c:97:6:Light_Update	2
-../Core/Src/light.c:117:12:Light_GetBrightness	1
-../Core/Src/light.c:122:10:Light_GetRawValue	1
+../Core/Src/light.c:50:17:readLdr	2
+../Core/Src/light.c:71:17:rawToLight	1
+../Core/Src/light.c:81:19:lightToBrightness	3
+../Core/Src/light.c:110:6:Light_Init	1
+../Core/Src/light.c:118:6:Light_Update	2
+../Core/Src/light.c:138:12:Light_GetBrightness	1
+../Core/Src/light.c:143:10:Light_GetRawValue	1

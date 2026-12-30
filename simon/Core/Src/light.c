@@ -30,6 +30,10 @@ extern ADC_HandleTypeDef hadc1;
 /* Cada cuánto se lee la LDR (ms) */
 #define LIGHT_PERIOD_MS       100U
 
+/* Márgenes reales medidos con la resistencia de 5,1 kΩ */
+#define LIGHT_RAW_MIN         1900U   /* sombra / lectura mínima real */
+#define LIGHT_RAW_MAX         2800U   /* luz ambiente / lectura máxima real */
+
 /* ------------------------------------------------------------------ */
 /* Variables internas                                                  */
 /* ------------------------------------------------------------------ */
@@ -78,8 +82,25 @@ static Brightness lightToBrightness(uint16_t light)
 {
     uint32_t range = LIGHT_MAX_BRIGHTNESS - LIGHT_MIN_BRIGHTNESS;
 
-    return (Brightness)(LIGHT_MIN_BRIGHTNESS +
-                        ((uint32_t)light * range) / LIGHT_ADC_MAX);
+    // return (Brightness)(LIGHT_MIN_BRIGHTNESS +
+    //                     ((uint32_t)light * range) / LIGHT_ADC_MAX);
+
+    if (light <= LIGHT_RAW_MIN)
+        {
+            return (Brightness)LIGHT_MIN_BRIGHTNESS;
+        }
+    
+    if (light >= LIGHT_RAW_MAX)
+    {
+        return (Brightness)LIGHT_MAX_BRIGHTNESS;
+    }
+
+    uint32_t span = LIGHT_RAW_MAX - LIGHT_RAW_MIN;
+    
+return (Brightness)(LIGHT_MIN_BRIGHTNESS +
+                        (((uint32_t)(light - LIGHT_RAW_MIN) * range) / span));
+
+
 }
 
 /* ------------------------------------------------------------------ */
