@@ -1,6 +1,5 @@
 "./Core/Src/buttons.o"
 "./Core/Src/coordinator.o"
-"./Core/Src/difficulty.o"
 "./Core/Src/led.o"
 "./Core/Src/light.o"
 "./Core/Src/main.o"

@@ -1,7 +1,7 @@
-../Core/Src/light.c:58:17:readLdr	16	static,ignoring_inline_asm
-../Core/Src/light.c:88:17:rawToLight	16	static
-../Core/Src/light.c:98:19:lightToBrightness	24	static
-../Core/Src/light.c:127:6:Light_Init	8	static
-../Core/Src/light.c:135:6:Light_Update	16	static
-../Core/Src/light.c:155:12:Light_GetBrightness	4	static
-../Core/Src/light.c:160:10:Light_GetRawValue	4	static
+../Core/Src/light.c:65:17:readLdr	16	static,ignoring_inline_asm
+../Core/Src/light.c:95:17:rawToLight	16	static
+../Core/Src/light.c:106:19:lightToBrightness	24	static
+../Core/Src/light.c:135:6:Light_Init	8	static
+../Core/Src/light.c:144:6:Light_Update	16	static
+../Core/Src/light.c:164:12:Light_GetBrightness	4	static
+../Core/Src/light.c:169:10:Light_GetRawValue	4	static

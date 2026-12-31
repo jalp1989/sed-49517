@@ -3,7 +3,7 @@
 #include "simon.h"
 #include "sequence.h"
 #include "buttons.h"
-#include "difficulty.h"
+//#include "difficulty.h"
 #include "light.h"
 #include "led.h"
 #include "sound.h"
@@ -122,8 +122,10 @@ static void processGame(void)
                     //Difficulty_GetTiming(&timing);
                     //Cuanto tiempo debo poner como on y cuando debo poner como Off
                     //en ms, por ejemplo 500U es equivalente a 500ms
-                    timing.onTimeMs=500U;
-                    timing.offTimeMs=300U;
+                    //timing.onTimeMs=500U;
+                    //timing.offTimeMs=300U;
+                    timing.onTimeMs=LED_GetOnTimeMs_0();
+                    timing.offTimeMs=LED_GetOffTimeMs_0();
                     LED_PlayColors(sequence, Simon_GetLevel(),timing.onTimeMs,timing.offTimeMs);
                 }
 

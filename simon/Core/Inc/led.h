@@ -5,6 +5,13 @@
 #include <stdint.h>
 #include "project_types.h"
 
+typedef enum
+{
+    DIFFICULTY_EASY = 0,
+    DIFFICULTY_MEDIUM,
+    DIFFICULTY_HARD,
+    DIFFICULTY_EXTREME
+} DifficultyLevel;
 /*
  * Módulo LED: controla los 4 LED de la placa con el PWM del TIM4.
  *   PD12 = TIM4_CH1 = verde
@@ -81,5 +88,11 @@ void LED_AllOff(void);
 // void Led_TurnOnOneColor(SimonColor Color);
 
 // void Led_TurnOffOneColor(SimonColor Color);
+
+uint16_t LED_GetRawValue_0(void);
+DifficultyLevel LED_GetLevel_0(void);
+uint32_t LED_GetOnTimeMs_0(void);
+uint32_t LED_GetOffTimeMs_0(void);
+
 
 #endif /* LED_H */

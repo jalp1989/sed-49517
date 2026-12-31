@@ -25,9 +25,12 @@ extern volatile uint16_t adc_dma_buf[];
 /* Índice dentro de adc_dma_buf correspondiente a PC1 (IN11):
  * - 1U si Rank 1 = IN10 (PC0) y Rank 2 = IN11 (PC1)
  * - 0U si pruebas temporalmente con 1 sola conversión (solo PC1) */
-#define LIGHT_DMA_INDEX       1U //NO MODIFICAR 
 
-#define LIGHT_ADC_MAX         4095U   /* ADC de 12 bits
+
+#define LIGHT_DMA_INDEX_LDR       1U //NO MODIFICAR OK
+
+
+#define LIGHT_ADC_MAX         4095U   /* ADC de 12 bits OK
              */
 
 /* Rango de brillo de salida (%). Mínimo > 0 para que los LED
@@ -36,18 +39,22 @@ extern volatile uint16_t adc_dma_buf[];
 #define LIGHT_MAX_BRIGHTNESS  100U
 
 /* Cada cuánto se lee la LDR (ms) */
-#define LIGHT_PERIOD_MS       100U
+#define LIGHT_PERIOD_MS       100U //OK
 
 /* Márgenes reales medidos con la resistencia de 5,1 kΩ */
 #define LIGHT_RAW_MIN         1900U   /* sombra / lectura mínima real */
 #define LIGHT_RAW_MAX         2800U   /* luz ambiente / lectura máxima real */
 
+
+
 /* ------------------------------------------------------------------ */
 /* Variables internas                                                  */
 /* ------------------------------------------------------------------ */
-static uint16_t   rawValue      = 0;   /* última lectura del ADC       */
-static uint16_t   filteredLight = 0;   /* luz filtrada (0-4095)        */
-static Brightness brightness    = LIGHT_MAX_BRIGHTNESS;
+
+//LDR
+static uint16_t   rawValue_1      = 0;   /* última lectura del ADC       */
+static uint16_t   filteredLight_1 = 0;   /* luz filtrada (0-4095)        */
+static Brightness brightness_1    = LIGHT_MAX_BRIGHTNESS;
 static uint32_t   lastReadTick  = 0;
 
 /* ------------------------------------------------------------------ */
@@ -77,7 +84,7 @@ static uint16_t readLdr(void)
     uint16_t value;
 
     __disable_irq();
-    value = adc_dma_buf[LIGHT_DMA_INDEX];
+    value = adc_dma_buf[LIGHT_DMA_INDEX_LDR];
     __enable_irq();
 
     return value;
@@ -93,6 +100,7 @@ static uint16_t rawToLight(uint16_t raw)
     return (uint16_t)(LIGHT_ADC_MAX - raw);
 #endif
 }
+
 
 /* Convierte luz (0-4095) a brillo (MIN-MAX %) de forma lineal */
 static Brightness lightToBrightness(uint16_t light)
@@ -126,10 +134,11 @@ return (Brightness)(LIGHT_MIN_BRIGHTNESS +
 
 void Light_Init(void)
 {
-    rawValue      = readLdr();
-    filteredLight = rawToLight(rawValue);
-    brightness    = lightToBrightness(filteredLight);
+    rawValue_1      = readLdr();
+    filteredLight_1 = rawToLight(rawValue_1);
+    brightness_1    = lightToBrightness(filteredLight_1);
     lastReadTick  = HAL_GetTick();
+
 }
 
 void Light_Update(void)
@@ -140,13 +149,13 @@ void Light_Update(void)
     }
     lastReadTick = HAL_GetTick();
 
-    rawValue = readLdr();
+    rawValue_1 = readLdr();
 
     /* Filtro de media móvil exponencial: 3/4 valor anterior +
        1/4 valor nuevo. Evita que el brillo parpadee por ruido. */
-    filteredLight = (uint16_t)((3U * filteredLight + rawToLight(rawValue)) / 4U);
-
-    brightness = lightToBrightness(filteredLight);
+    filteredLight_1 = (uint16_t)((3U * filteredLight_1 + rawToLight(rawValue_1)) / 4U);
+    
+    brightness_1 = lightToBrightness(filteredLight_1);
 
     //LED_SetBrightness(brightness);
 
@@ -154,10 +163,11 @@ void Light_Update(void)
 
 Brightness Light_GetBrightness(void)
 {
-    return brightness;
+    return brightness_1;
 }
 
 uint16_t Light_GetRawValue(void)
 {
-    return rawValue;
+    return rawValue_1;
 }
+

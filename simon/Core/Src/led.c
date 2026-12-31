@@ -3,7 +3,7 @@
 
 /* Handle del TIM4 creado por CubeMX en main.c */
 extern TIM_HandleTypeDef htim4;
-
+extern volatile uint16_t adc_dma_buf[];
 /* ------------------------------------------------------------------ */
 /* Configuración                                                       */
 /* ------------------------------------------------------------------ */
@@ -24,6 +24,21 @@ extern TIM_HandleTypeDef htim4;
 #define LED_BLUE_PORT           GPIOD
 #define LED_BLUE_PIN            GPIO_PIN_15   /* naranja   - Eje Z */
 
+//POT
+#define LED_DMA_INDEX_POT       0U //NO MODIFICAR OK
+#define LED_ADC_MAX_POT         4095U   // ADC de 12 bits OK
+
+/* Cada cuánto se lee la LDR (ms) */
+#define LED_PERIOD_MS       100U //OK
+
+/* Rango de tiempos de la secuencia (ms):
+   - Potenciómetro al mínimo (0)   -> secuencia lenta (más fácil)
+   - Potenciómetro al máximo (4095) -> secuencia rápida (más difícil) */
+#define DIFF_ON_TIME_MAX_MS   1400U // antes 900U
+#define DIFF_ON_TIME_MIN_MS   220U //NEW
+
+#define DIFF_OFF_TIME_MAX_MS  600U  // antes 350U
+#define DIFF_OFF_TIME_MIN_MS  90U //NEW
 
 
 /* Canal del TIM4 de cada color, en el orden de SimonColor:
@@ -60,6 +75,19 @@ static LedPhase          phase        = PHASE_ON;
 static bool              playing      = false;
 static bool              played       = false;
 
+//POT
+static uint32_t        lastReadTick  = 0;
+static uint16_t        rawValue_0      = 0;
+static uint16_t        filteredValue_0 = 0;
+static uint32_t        onTimeMs_0      = DIFF_ON_TIME_MAX_MS;
+static uint32_t        offTimeMs_0     = DIFF_OFF_TIME_MAX_MS;
+static DifficultyLevel level_0         = DIFFICULTY_EASY;
+
+
+//prototipos
+static uint16_t readPot(void);
+static void recalculateFromFiltered(void);
+
 /* ------------------------------------------------------------------ */
 /* Funciones privadas                                                  */
 /* ------------------------------------------------------------------ */
@@ -83,21 +111,7 @@ static bool isValidColor(SimonColor color)
 /* Funciones públicas                                                  */
 /* ------------------------------------------------------------------ */
 
-void LED_Init(void)
-{
-    uint8_t i;
 
-    brightness = LED_MAX_BRIGHTNESS;
-    playing    = false;
-    played     = false;
-
-    for (i = 0; i < LED_NUM_COLORS; i++)
-    {
-        __HAL_TIM_SET_COMPARE(&htim4, colorChannel[i], 0);
-        HAL_TIM_PWM_Start(&htim4, colorChannel[i]);
-    }
-    ledIsOn = false;
-}
 
 void LED_AllOff(void)
 {
@@ -166,6 +180,15 @@ void LED_Update(void)
 {
     uint32_t elapsed;
 
+    if ((HAL_GetTick() - lastReadTick) >= LED_PERIOD_MS)
+    {
+    lastReadTick = HAL_GetTick();
+    rawValue_0 = readPot();
+    /* Filtro EMA 3/4 + 1/4 como en light.c */
+    filteredValue_0 = (uint16_t)((3U * filteredValue_0 + rawValue_0) / 4U);
+    recalculateFromFiltered();
+    }
+
     if (!playing)
     {
         return;
@@ -204,6 +227,7 @@ void LED_Update(void)
             }
         }
     }
+
 }
 
 bool LED_GetPlaying(void)
@@ -224,6 +248,99 @@ void LED_SetPlayed(bool newPlayed)
     played = newPlayed;
 }
 
+static uint16_t readPot(void)
+{
+ uint16_t value;
+
+    __disable_irq();
+    value = adc_dma_buf[LED_DMA_INDEX_POT];
+    __enable_irq();
+
+    return value;
+}
+
+static uint32_t rawToTime(uint16_t val, uint32_t maxMs, uint32_t minMs)
+{
+    uint32_t span = maxMs - minMs;
+    return maxMs - (((uint32_t)val * span) / LED_ADC_MAX_POT);
+}
+
+static DifficultyLevel computeLevel(uint16_t val)
+{
+    /* Pequeña histéresis para evitar rebotes entre niveles */
+    const uint16_t margin = 80U;
+
+    switch (level_0)
+    {
+        case DIFFICULTY_EASY:
+            if (val >= (1024U + margin)) return DIFFICULTY_MEDIUM;
+            break;
+        case DIFFICULTY_MEDIUM:
+            if (val <  (1024U - margin)) return DIFFICULTY_EASY;
+            if (val >= (2048U + margin)) return DIFFICULTY_HARD;
+            break;
+        case DIFFICULTY_HARD:
+            if (val <  (2048U - margin)) return DIFFICULTY_MEDIUM;
+            if (val >= (3072U + margin)) return DIFFICULTY_EXTREME;
+            break;
+        case DIFFICULTY_EXTREME:
+            if (val <  (3072U - margin)) return DIFFICULTY_HARD;
+            break;
+        default:
+            break;
+    }
+    return level_0;
+}
+
+static void recalculateFromFiltered(void)
+{
+    onTimeMs_0  = rawToTime(filteredValue_0, DIFF_ON_TIME_MAX_MS, DIFF_ON_TIME_MIN_MS);
+    offTimeMs_0 = rawToTime(filteredValue_0, DIFF_OFF_TIME_MAX_MS, DIFF_OFF_TIME_MIN_MS);
+    level_0     = computeLevel(filteredValue_0);
+}
+
+//POT
+uint16_t LED_GetRawValue_0(void)
+{
+    return rawValue_0;
+}
+
+DifficultyLevel LED_GetLevel_0(void)
+{
+    return level_0;
+}
+
+uint32_t LED_GetOnTimeMs_0(void)
+{
+    return onTimeMs_0;
+}
+
+uint32_t LED_GetOffTimeMs_0(void)
+{
+    return offTimeMs_0;
+}
+
+void LED_Init(void)
+{
+    uint8_t i;
+    lastReadTick = HAL_GetTick();
+
+    brightness = LED_MAX_BRIGHTNESS;
+    playing    = false;
+    played     = false;
+
+    for (i = 0; i < LED_NUM_COLORS; i++)
+    {
+        __HAL_TIM_SET_COMPARE(&htim4, colorChannel[i], 0);
+        HAL_TIM_PWM_Start(&htim4, colorChannel[i]);
+    }
+    ledIsOn = false;
+
+    rawValue_0      = readPot();
+    filteredValue_0 = rawValue_0;
+    recalculateFromFiltered();
+
+}
 // void Led_TurnOnOneColor(SimonColor Color)
 // {
 //     if (Color == SIMON_COLOR_RED)

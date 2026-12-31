@@ -1,4 +1,4 @@
 ../Core/Src/coordinator.c:36:6:Coordinator_Init	8	static
 ../Core/Src/coordinator.c:57:6:Coordinator_Update	8	static
 ../Core/Src/coordinator.c:73:13:processGame	40	static
-../Core/Src/coordinator.c:278:15:compareSequences	32	static
+../Core/Src/coordinator.c:280:15:compareSequences	32	static
