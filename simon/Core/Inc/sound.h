@@ -3,6 +3,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include "project_types.h"
 
 /*
  * Módulo Sound: controla el zumbador (buzzer) conectado a PA8,
@@ -39,12 +40,14 @@ void Sound_Update(void);
 void Sound_Play(uint16_t frequency, uint32_t duration);
 
 /**
- * @brief Arranca la melodía de victoria (escala ascendente).
+ * @brief Arranca la canción de acierto del nivel indicado.
+ *
+ * @param level Nivel que se acaba de superar (1, 2, 3...).
  */
-void Sound_Play_Won(void);
+void Sound_Play_Won(uint8_t level);
 
 /**
- * @brief Arranca la melodía de derrota (notas descendentes y graves).
+ * @brief Arranca la melodía de fallo.
  */
 void Sound_Play_GameOver(void);
 
@@ -68,5 +71,15 @@ bool Sound_GetPlayed(void);
  *        El Coordinator lo pone a false al cambiar de estado.
  */
 void Sound_SetPlayed(bool played);
+
+/* Nota de cada color: suena mientras su LED está encendido */
+void Sound_ColorOn(SimonColor color);
+void Sound_ColorOff(void);
+
+/* Melodía al pulsar start */
+void Sound_Play_Start(void);
+
+/* Melodía al encender la placa */
+void Sound_Play_Intro(void);
 
 #endif /* SOUND_H */

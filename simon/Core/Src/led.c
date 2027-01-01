@@ -1,5 +1,6 @@
 #include "main.h"
 #include "led.h"
+#include "sound.h"
 
 /* Handle del TIM4 creado por CubeMX en main.c */
 extern TIM_HandleTypeDef htim4;
@@ -122,6 +123,7 @@ void LED_AllOff(void)
         __HAL_TIM_SET_COMPARE(&htim4, colorChannel[i], 0);
     }
     ledIsOn = false;
+    Sound_ColorOff();
 }
 
 void LED_ShowColor(SimonColor color)
@@ -135,6 +137,7 @@ void LED_ShowColor(SimonColor color)
     __HAL_TIM_SET_COMPARE(&htim4, colorChannel[color], brightnessToPulse());
     litColor = color;
     ledIsOn  = true;
+    Sound_ColorOn(color);
 }
 
 void LED_SetBrightness(Brightness newBrightness)
