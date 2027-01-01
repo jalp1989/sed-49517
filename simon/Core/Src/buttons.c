@@ -9,14 +9,13 @@
 //button buttonNaranja = {0U, Boton_naranja_Pin, Boton_naranja_GPIO_Port, 0U, 0U};
 button buttonRojo     = {0U, Boton_rojo_Pin, GPIOB, 0U, 0U};
 button buttonVerde     = {0U, Boton_verde_Pin, GPIOB, 0U, 0U};
-button buttonAzul = {0U, Boton_azul_Pin, GPIOB, 0U, 0U};
+button buttonAzul = {0U, GPIO_PIN_8, GPIOB, 0U, 0U};
 button buttonNaranja = {0U, Boton_naranja_Pin, GPIOB, 0U, 0U};
 
-button buttonStart   = {0U, Boton_start_Pin, Boton_start_GPIO_Port, 0U, 0U};
+button buttonStart   = {0U, GPIO_PIN_7, GPIOB, 0U, 0U};
 //button buttonStart   = {0U, reserva_Pin, reserva_GPIO_Port, 0U, 0U};
 
-button buttonReset   = {0U, Boton_reset_Pin, Boton_reset_GPIO_Port, 0U, 0U};
-
+button buttonReset   = {0U, GPIO_PIN_6, GPIOB, 0U, 0U};
 ButtonRegister button_register;
 
 //boole marca1;
