@@ -93,7 +93,7 @@ void Error_Handler(void);
 /* USER CODE BEGIN Private defines */
 //#define DEBOUNCE_MS 50U
 #define DEBOUNCE_MS 30U
-#define DEBOUNCE_COUNTS 4U
+#define DEBOUNCE_COUNTS 2U
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus

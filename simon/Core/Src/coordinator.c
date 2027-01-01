@@ -54,8 +54,29 @@ void Coordinator_Init(void)
  *
  * Ejecuta las operaciones de coordinación del juego.
  */
+static void Coordinator_Restart(void)
+{
+    LED_Init();
+    Sound_Stop();
+    Sound_SetPlayed(false);
+    buttons_init();
+    LedActivoPorBoton = false;
+    sequence_obtained = false;
+    secuenciaIniciada = false;
+
+    Simon_Init();
+    Sequence_StartNewGame();
+    Simon_StartGame();
+    Simon_StateIncreaser(true);
+}
+
 void Coordinator_Update(void)
 {
+    if ((Simon_GetState() != SIMON_STATE_IDLE) && debouncer(&buttonStart))
+    {
+        Coordinator_Restart();
+    }
+
     processGame();
     LED_Update();
     Sound_Update();
@@ -146,7 +167,7 @@ static void processGame(void)
             // uint32_t tiempo_led_permanece_encendido=1000U;
         	nivel_actual = Simon_GetLevel();
             uint32_t ahora = HAL_GetTick();
-            const uint32_t tiempoLedEncendido = 5000U;
+            const uint32_t tiempoLedEncendido = 300U;
             if (debouncer(&buttonRojo) && !LedActivoPorBoton)
             {
                 // captura_tiempo_boton_presionado=HAL_GetTick();
