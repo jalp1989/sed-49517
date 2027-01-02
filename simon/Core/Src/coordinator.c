@@ -27,6 +27,9 @@ static bool     LedActivoPorBoton   = false;
 
 static bool     error   = false;
 
+#define TIEMPO_LIMITE_MS  5000U        /* 5 segundos para pulsar */
+static uint32_t inicioEspera = 0U;     /* cuando empezo la espera */
+
 static uint8_t nivel_actual;
 
 SimonState estado_actual;
@@ -45,7 +48,7 @@ void Coordinator_Init(void)
     //Difficulty_Init(); //lo dejamos para el final xq led controla brillo
     //que viene de un LDR
     secuenciaIniciada=false;
-    
+    Sound_Play_Intro();   /* melodia al encender */
 }
 
 
@@ -68,6 +71,7 @@ static void Coordinator_Restart(void)
     Sequence_StartNewGame();
     Simon_StartGame();
     Simon_StateIncreaser(true);
+    Sound_Play_Start();
 }
 
 void Coordinator_Update(void)
@@ -122,11 +126,19 @@ static void processGame(void)
             {
                 Simon_StateIncreaser(true);
                 secuenciaIniciada=false;
+                Sound_Play_Start();
             }
 
             break;
 
         case SIMON_STATE_SHOWING_SEQUENCE:
+            if (Sound_GetPlaying())
+            {
+                break;      /* espera a que acabe la melodia */
+            }
+            Sound_SetPlayed(false);
+            inicioEspera = HAL_GetTick();
+
         	nivel_actual = Simon_GetLevel();
             if (sequence_obtained == false)
             {
@@ -226,7 +238,20 @@ static void processGame(void)
                 LedActivoPorBoton = false;
             }
 
-            if((button_register.n_pulsaciones >= Simon_GetLevel()) && !LedActivoPorBoton)
+            if (LedActivoPorBoton)
+            {
+                inicioEspera = ahora;      /* ha pulsado: cronometro a cero */
+            }
+            else if ((ahora - inicioEspera) >= TIEMPO_LIMITE_MS)
+            {
+                buttons_init();
+                Simon_StateUpdater(true, SIMON_STATE_GAME_OVER);
+                break;
+            }
+
+            if(((button_register.n_pulsaciones >= Simon_GetLevel()) ||
+                (compareSequences(sequence, button_register.registro, (uint8_t)button_register.n_pulsaciones) == -1))
+                && !LedActivoPorBoton)
             {
             	LED_AllOff();
             	LedActivoPorBoton = false;
@@ -282,7 +307,7 @@ static void processGame(void)
         	{
             if (!Sound_GetPlaying() && !Sound_GetPlayed())
             {
-                Sound_Play_Won();
+                Sound_Play_Won(Simon_GetLevel());
             }
 
             if (!Sound_GetPlaying() && Sound_GetPlayed())

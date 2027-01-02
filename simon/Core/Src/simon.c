@@ -1,7 +1,7 @@
 #include "simon.h"
 
 /* Nivel máximo de la partida */
-#define SIMON_MAX_LEVEL 100
+#define SIMON_MAX_LEVEL 8
 
 /* Variables internas del módulo */
 static SimonState currentState;
